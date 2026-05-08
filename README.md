@@ -1,49 +1,236 @@
-## 👋 Hi there, I'm Krimlon!
-I’m a Tech IT professional and enthusiast.
+# Option 3: Nitro API + Session Token - Detailed Explanation
 
-I ❤️ to **inspire and educate** people in IT.
+This document explains how to use **NetScaler (Citrix ADC) Nitro API session tokens** for secure, automated backup operations.
 
-I love learning new 🚀 Linux, DevOps, Docker, Cybersecurity techniques and softwares. I hope to create tutorials to assist others in their careers.
+---
 
+## 1) What a Nitro API Session Token Is
 
-## 🛠️ Technologies and Tools
-### DevOps & Cloud Technologies
-<p>
-  <img alt="VSCode" src="https://img.shields.io/badge/-VSCode-007ACC?style=flat&logo=visual-studio-code&logoColor=white" /> 
-  <img alt="Docker" src="https://img.shields.io/badge/-Docker-2496ED?style=flat&logo=docker&logoColor=white" />
-  <img alt="Ansible" src="https://img.shields.io/badge/-Ansible-EE0000?style=flat&logo=ansible&logoColor=white" />
-  <img alt="Cloudflare" src="https://img.shields.io/badge/-Cloudflare-F38020?style=flat&logo=cloudflare&logoColor=white" /> 
-  <img alt="Terraform" src="https://img.shields.io/badge/-Terraform-7B42BC?style=flat&logo=terraform&logoColor=white" />
-  <img alt="Kubernetes" src="https://img.shields.io/badge/-Kubernetes-326CE5?style=flat&logo=kubernetes&logoColor=white" />
-  <img alt="Grafana" src="https://img.shields.io/badge/-Grafana-F46800?style=flat&logo=grafana&logoColor=white" />
-</p>
+When you authenticate to the Nitro API, NetScaler creates a server-side session and returns a session token (commonly represented as a cookie like `NITRO_AUTH_TOKEN`).
 
-### Infrastructure & Network Technologies
-<p>
-    <img alt="packer" src="https://camo.githubusercontent.com/8911e9004eebd5d7dce4e4c1c79e91a7e688408eb229b37ab9bd3acd29129229/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d5061636b657226636f6c6f723d303241384546266c6f676f3d5061636b6572266c6f676f436f6c6f723d464646464646266c6162656c3d" />
-  <img alt="Chcolatey" src="https://camo.githubusercontent.com/13a5214c1d3629698e8b98cbe89de6b2a924f4d3c5cba97500bc5a568504a441/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d43686f636f6c6174657926636f6c6f723d323232323232266c6f676f3d43686f636f6c61746579266c6f676f436f6c6f723d383042354533266c6162656c3d" />
-   <img alt="Citrix" src="https://camo.githubusercontent.com/e9e840183a6be517db3add42d42ad9834bcfe6953d763e090a24277880b9bf91/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d43697472697826636f6c6f723d343532313730266c6f676f3d436974726978266c6f676f436f6c6f723d464646464646266c6162656c3d" />
-  <img alt="Nginx" src="https://camo.githubusercontent.com/a48abfcc6894d90cbe2fa4c9ae464617287749d48b3de47a9d0a5d07551d37a2/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d4e47494e5826636f6c6f723d303039363339266c6f676f3d4e47494e58266c6f676f436f6c6f723d464646464646266c6162656c3d" />
-  <img alt="Gitlab" src="https://img.shields.io/badge/GitLab-330F63?style=for-the-badge&logo=gitlab&logoColor=white" /> 
-  <img alt="Ubuntu" src="https://camo.githubusercontent.com/1814dfdb62c9a3366a9946083ac0f3ed32aad98e665b287769332252d945f2f1/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d5562756e747526636f6c6f723d453935343230266c6f676f3d5562756e7475266c6f676f436f6c6f723d464646464646266c6162656c3d" /> 
-  <img alt="Ubiquiti" src="https://camo.githubusercontent.com/169760bc85d7baefa2b580e152675883449a0ea302d9cffc38a329c5947534d3/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d556269717569746926636f6c6f723d303535394339266c6f676f3d5562697175697469266c6f676f436f6c6f723d464646464646266c6162656c3d" /> 
-  <img alt="Oracle" src="https://camo.githubusercontent.com/78d0180d1fc02fe9487b88f6e74cfcf3d8a575c319759f45fed678798df7d97c/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d4f7261636c6526636f6c6f723d463830303030266c6f676f3d4f7261636c65266c6f676f436f6c6f723d464646464646266c6162656c3d" /> 
-  <img alt="KaliLinux" src="https://camo.githubusercontent.com/983b8005f3b6a46ede5c2018db0b4daabf9f96414d66ae6fe5a5769644ff0d5b/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d4b616c692b4c696e757826636f6c6f723d353537433934266c6f676f3d4b616c692b4c696e7578266c6f676f436f6c6f723d464646464646266c6162656c3d" /> 
-  <img alt="Wordpress" src="https://camo.githubusercontent.com/2943f0d0ea94547e106bc8d4f6208186d826c30ce4526b1d617b3ba5482ec38f/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d576f7264507265737326636f6c6f723d323137353942266c6f676f3d576f72645072657373266c6f676f436f6c6f723d464646464646266c6162656c3d"    
-  />
-  <img alt="WireGuard" src="https://camo.githubusercontent.com/8b72ab0dc5b9e1cb8506a7402517d0c4caaf1082fcc45b03c6dbe6e38baf6a22/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d57697265477561726426636f6c6f723d383831373141266c6f676f3d576972654775617264266c6f676f436f6c6f723d464646464646266c6162656c3d" /> 
-    <img alt="Jenkins" src="https://camo.githubusercontent.com/1fa74b15e799ff19f66c4b876e3c38e8d9cdc44c7ddc2de1458fe63c99784090/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d4a656e6b696e7326636f6c6f723d443234393339266c6f676f3d4a656e6b696e73266c6f676f436f6c6f723d464646464646266c6162656c3d" />  
-      <img alt="Wireshark" src="https://camo.githubusercontent.com/1072919f97c2338239424d6283f267c40bfde50fd4bcfcd30db1b7c10b9237aa/68747470733a2f2f696d672e736869656c64732e696f2f7374617469632f76313f7374796c653d666f722d7468652d6261646765266d6573736167653d57697265736861726b26636f6c6f723d313637394137266c6f676f3d57697265736861726b266c6f676f436f6c6f723d464646464646266c6162656c3d" />  
-</p>
+You then reuse that token for all subsequent API requests in the same session.
 
+### Why this matters
 
-### Productivity & Communication Tools
-<p>
-  <img alt="BraveBrowser" src="https://img.shields.io/badge/-BraveBrowser-FB542B?style=flat&logo=brave&logoColor=white" /> 
-  <img alt="Notion" src="https://img.shields.io/badge/-Notion-000?style=flat&logo=notion&logoColor=white" />
-  <img alt="Slack" src="https://img.shields.io/badge/-Slack-4A154B?style=flat&logo=slack&logoColor=white" /> 
-  <img alt="Discord" src="https://img.shields.io/badge/-Discord-5865F2?style=flat&logo=discord&logoColor=white" />
-</p>
- <img alt="follow shield" src="https://img.shields.io/github/followers/krimlon.svg?style=social&label=Follow&maxAge=2592000" />
- <img alt="readme stats" src="https://github-readme-stats.vercel.app/api/top-langs/?username=krimlon&theme=blue-green" />
+- You avoid sending username/password with every request.
+- You can execute multiple API actions in one authenticated context.
+- You can centrally control session timeout and invalidation.
 
+---
+
+## 2) Authentication Flow (with Code Examples)
+
+## 2.1 Login Request
+
+The Nitro login endpoint creates a session:
+
+```http
+POST https://<NSIP>/nitro/v1/config/login
+Content-Type: application/json
+
+{
+  "login": {
+    "username": "nsadmin",
+    "password": "<secret>"
+  }
+}
+```
+
+A successful response includes a session token cookie in headers.
+
+## 2.2 Python Example: Create Session and Reuse Token
+
+```python
+import requests
+
+NSIP = "https://adc.example.internal"
+USERNAME = "nsadmin"
+PASSWORD = "super-secret"
+
+session = requests.Session()
+session.verify = False  # Prefer proper CA validation in production
+session.headers.update({"Content-Type": "application/json"})
+
+# 1) Login
+login_payload = {
+    "login": {
+        "username": USERNAME,
+        "password": PASSWORD
+    }
+}
+login_url = f"{NSIP}/nitro/v1/config/login"
+login_resp = session.post(login_url, json=login_payload, timeout=30)
+login_resp.raise_for_status()
+
+# 2) Token is now stored in session cookies automatically
+print("Session cookies:", session.cookies.get_dict())
+
+# 3) Call another Nitro endpoint in same authenticated session
+backup_check_url = f"{NSIP}/nitro/v1/config/systembackup"
+check_resp = session.get(backup_check_url, timeout=30)
+check_resp.raise_for_status()
+print(check_resp.json())
+```
+
+> In `requests.Session()`, cookie/session handling is automatic after login.
+
+---
+
+## 3) Complete Backup Workflow (Login → Create Backup → Download → Upload to OCI → Logout)
+
+The following workflow uses session-based auth end-to-end.
+
+## 3.1 Step-by-step Logic
+
+1. **Login** to Nitro API and obtain a session token.
+2. **Create backup** via Nitro endpoint (`systembackup` resource).
+3. **Download backup file** from NetScaler appliance (typically SFTP/SCP path).
+4. **Upload backup** to OCI Object Storage via PAR URL (`PUT`).
+5. **Logout** and invalidate the Nitro session.
+
+## 3.2 Python End-to-End Skeleton
+
+```python
+import os
+import requests
+import paramiko
+
+NSIP = "https://adc.example.internal"
+NS_HOST = "adc.example.internal"
+NS_USER = "nsbackup"
+NS_PASS = "<ssh-password>"
+OCI_PAR_URL = "https://objectstorage.../p/.../n/.../b/.../o/ns-backup.tgz"
+LOCAL_BACKUP = "/tmp/ns_backup.tgz"
+REMOTE_BACKUP = "/var/ns_sys_backup/ns_backup.tgz"
+
+session = requests.Session()
+session.verify = False
+session.headers.update({"Content-Type": "application/json"})
+
+try:
+    # 1) LOGIN
+    login_payload = {
+        "login": {
+            "username": "nsadmin",
+            "password": "<nitro-password>"
+        }
+    }
+    r = session.post(f"{NSIP}/nitro/v1/config/login", json=login_payload, timeout=30)
+    r.raise_for_status()
+
+    # 2) CREATE BACKUP
+    backup_payload = {
+        "systembackup": {
+            "filename": "ns_backup",
+            "level": "full",
+            "comment": "Automated backup via Nitro session"
+        }
+    }
+    b = session.post(f"{NSIP}/nitro/v1/config/systembackup?action=create", json=backup_payload, timeout=120)
+    b.raise_for_status()
+
+    # 3) DOWNLOAD BACKUP (SFTP)
+    transport = paramiko.Transport((NS_HOST, 22))
+    transport.connect(username=NS_USER, password=NS_PASS)
+    sftp = paramiko.SFTPClient.from_transport(transport)
+    sftp.get(REMOTE_BACKUP, LOCAL_BACKUP)
+    sftp.close()
+    transport.close()
+
+    # 4) UPLOAD TO OCI (PAR URL)
+    with open(LOCAL_BACKUP, "rb") as f:
+        up = requests.put(OCI_PAR_URL, data=f, headers={"Content-Type": "application/octet-stream"}, timeout=300)
+        up.raise_for_status()
+
+finally:
+    # 5) LOGOUT (always attempt)
+    try:
+        logout_payload = {"logout": {}}
+        session.post(f"{NSIP}/nitro/v1/config/logout", json=logout_payload, timeout=20)
+    except Exception:
+        pass
+    session.close()
+
+print("Backup workflow completed.")
+```
+
+---
+
+## 4) Session Token Lifecycle Diagram
+
+```mermaid
+sequenceDiagram
+    participant Client as Backup Script
+    participant ADC as NetScaler (Nitro API)
+    participant SFTP as NetScaler File Service
+    participant OCI as OCI Object Storage (PAR)
+
+    Client->>ADC: POST /login (username/password)
+    ADC-->>Client: 200 OK + session token cookie
+
+    Client->>ADC: POST /systembackup?action=create (token)
+    ADC-->>Client: Backup job created
+
+    Client->>SFTP: Download generated backup file
+    SFTP-->>Client: Backup file bytes
+
+    Client->>OCI: PUT backup file via PAR URL
+    OCI-->>Client: 200/201 success
+
+    Client->>ADC: POST /logout (token)
+    ADC-->>Client: Session invalidated
+```
+
+---
+
+## 5) Advantages and Considerations
+
+## 5.1 Advantages
+
+- **Improved security posture**: credentials not repeatedly transmitted after login.
+- **Operational efficiency**: one login supports a chain of API calls.
+- **Cleaner automation design**: explicit auth boundary (`login`/`logout`).
+- **Easier auditing**: session-based API interactions are easier to trace.
+
+## 5.2 Considerations
+
+- **Session timeout**: long-running jobs may require re-authentication handling.
+- **Logout hygiene**: always call logout in `finally` blocks.
+- **TLS validation**: do not disable certificate verification in production.
+- **Token scope**: avoid sharing one session token across unrelated jobs.
+- **Error handling**: retry logic should detect auth expiration (401/invalid session).
+
+---
+
+## 6) Comparison Table
+
+| Approach | Auth Mechanism | Security | Operational Complexity | Best Use Case | Notes |
+|---|---|---|---|---|---|
+| Nitro API with Basic Auth per call | Username/password on each request | Lower (repeated credential exposure) | Low | Quick one-off scripts | Simplest, but less ideal for multi-step automation |
+| **Nitro API with Session Token (this option)** | Login once, reuse session token cookie, logout | **High** | Medium | Multi-step automated workflows (backup, restore, config ops) | Strong balance of security + usability |
+| SSH-only automation | SSH key/password to CLI/SFTP tools | Medium-High | Medium-High | Legacy workflows and file-centric operations | Useful, but less API-native |
+| Nitro API with external secret manager + session token | Session auth plus vault-based secret retrieval | Very High | High | Enterprise-grade, centralized secret governance | Best for regulated/large environments |
+
+---
+
+## 7) Recommended Production Practices
+
+- Use a dedicated least-privileged service account for Nitro API.
+- Store credentials in a secret manager (not plain files).
+- Enforce TLS with trusted CA certificates.
+- Add structured logging for each workflow stage.
+- Rotate credentials/session policies per security standards.
+- Validate backup integrity after upload (hash, metadata, retention policy).
+
+---
+
+## 8) Summary
+
+Using **NetScaler Nitro API + Session Token** is a robust pattern for automated backups:
+
+- Authenticate once,
+- perform all API actions in a single trusted session,
+- transfer artifacts reliably,
+- and cleanly terminate authentication context.
+
+This provides a strong foundation for secure, scalable backup automation pipelines.
